@@ -1,0 +1,2400 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El fin del comienzo</title>
+<link rel="icon" type="image/x-icon" href="12.ico">
+
+<style>
+/* =========================================
+   BASE Y PARED
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #100d0b;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+}
+
+#pared {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+    background-color: #211b17;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, #a47b5030 0%, transparent 48%),
+        radial-gradient(ellipse at 0% 35%, #96704a35 0%, transparent 32%),
+        radial-gradient(ellipse at 100% 55%, #8d60402b 0%, transparent 35%),
+        radial-gradient(ellipse at 50% 100%, #76543a22 0%, transparent 55%),
+        radial-gradient(ellipse at 12% 18%, #70503a55 0%, transparent 28%),
+        radial-gradient(ellipse at 85% 75%, #080605 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 50%, #49342655 0%, transparent 65%),
+        repeating-linear-gradient(90deg, transparent 0 95px, #100b0877 97px, transparent 102px),
+        repeating-linear-gradient(to bottom, #30231a 0 110px, #120c09 113px, #30231a 117px),
+        linear-gradient(135deg, #30251d, #17110d 65%, #0c0907);
+    box-shadow: inset 0 0 130px #000, inset 0 0 250px #000;
+}
+
+#pared::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, #08060599, transparent 20%),
+        linear-gradient(90deg, transparent 0 7%, #09070555 7.5%, transparent 9%),
+        linear-gradient(180deg, transparent 0 20%, #08060555 20.5%, transparent 22%),
+        radial-gradient(ellipse at 93% 60%, #08060588, transparent 12%),
+        radial-gradient(ellipse at 4% 15%, #080604bb 0%, transparent 16%),
+        radial-gradient(ellipse at 97% 35%, #090604aa 0%, transparent 19%),
+        radial-gradient(ellipse at 15% 96%, #080605dd 0%, transparent 22%),
+        radial-gradient(ellipse at 82% 88%, #080605cc 0%, transparent 20%);
+    opacity: .8;
+    mix-blend-mode: multiply;
+}
+
+#pared::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 48% 0%, #e0b88720 0%, #c18b5720 25%, transparent 58%);
+    animation: luz-averiada 6s infinite;
+}
+
+@keyframes luz-averiada {
+    0%, 100% { opacity: .8; }
+    38% { opacity: 1; }
+    40% { opacity: .65; }
+    43% { opacity: .95; }
+    78% { opacity: .85; }
+}
+
+/* =========================================
+   MARCO
+========================================= */
+
+#marco {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow: visible;
+    z-index: 2;
+    background-color: #30251d;
+    background-image:
+        radial-gradient(ellipse at 5% 5%, #08060599, transparent 25%),
+        radial-gradient(ellipse at 95% 95%, #080605aa, transparent 30%),
+        radial-gradient(ellipse at 50% 50%, #63442b33, transparent 75%),
+        repeating-linear-gradient(135deg, transparent 0 35px, #100b0833 37px, transparent 42px),
+        linear-gradient(145deg, #483326, #241a14 60%, #17100c);
+    border: 18px solid #21150f;
+    box-shadow:
+        0 0 0 5px #090705,
+        0 0 12px #000,
+        0 0 30px #000,
+        inset 0 0 25px #000,
+        inset 0 0 65px #080503;
+    isolation: isolate;
+}
+
+#marco::before,
+#marco::after {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    padding: 18px;
+    pointer-events: none;
+    z-index: -1;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+#marco::before {
+    background:
+        radial-gradient(ellipse at 0% 0%, #090604, #5b2b16 12%, transparent 27%),
+        radial-gradient(ellipse at 100% 0%, #080503, #713719 13%, transparent 28%),
+        radial-gradient(ellipse at 0% 100%, #080503, #68351d 15%, transparent 30%),
+        radial-gradient(ellipse at 100% 100%, #080503, #5c2a15 14%, transparent 29%),
+        linear-gradient(90deg, #090604 0%, #67391f 3%, transparent 13%, transparent 86%, #68351e 97%, #090604 100%),
+        linear-gradient(180deg, #080503 0%, #56301b 5%, transparent 18%, transparent 82%, #63351c 95%, #080503 100%);
+}
+
+#marco::after {
+    background:
+        repeating-linear-gradient(173deg, transparent 0 23px, #080503 24px 26px, transparent 27px 43px),
+        repeating-linear-gradient(7deg, transparent 0 37px, #9a6038 38px 39px, transparent 40px 65px),
+        radial-gradient(ellipse at 18% 0%, #b17a4b88, transparent 20%),
+        radial-gradient(ellipse at 82% 100%, #000, transparent 24%);
+}
+
+/* =========================================
+   HILOS ROJOS
+========================================= */
+
+.red-hilos {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 35;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.red-hilos path {
+    fill: none;
+    stroke: #781d19;
+    stroke-width: 2;
+    stroke-linecap: round;
+    filter: drop-shadow(1px 2px 2px #000);
+}
+
+.red-hilos circle {
+    fill: #8c2420;
+    stroke: #351710;
+    stroke-width: 2;
+    filter: drop-shadow(1px 2px 2px #000);
+}
+
+/* =========================================
+   DOCUMENTOS GENERALES
+========================================= */
+
+.documento {
+    position: absolute;
+    isolation: isolate;
+    z-index: 20;
+    width: 250px;
+    min-height: 180px;
+    padding: 20px;
+    background-image: url("Textura5.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #d6c49b;
+    background-blend-mode: multiply;
+    color: #302016;
+    font-family: Georgia, serif;
+    border: 1px solid #9c8055;
+    box-shadow: 3px 5px 15px #00000099, inset 0 0 25px #80633f;
+    filter: sepia(65%);
+    transform: rotate(-5deg);
+}
+
+.documento::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 5% 10%, #49301b 0%, transparent 18%),
+        radial-gradient(ellipse at 95% 85%, #49301b 0%, transparent 20%),
+        radial-gradient(ellipse at 80% 5%, #49301b 0%, transparent 12%);
+    opacity: .65;
+}
+
+.borde-interior {
+    position: absolute;
+    inset: 7px;
+    z-index: 1;
+    border: 1px solid #80604488;
+    pointer-events: none;
+}
+
+.documento small,
+.documento h2,
+.documento p,
+.documento .anotacion,
+.documento .sello {
+    position: relative;
+    z-index: 2;
+}
+
+.documento small {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #713d2b;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.documento h2 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #302016;
+    border-bottom: 2px solid #806044;
+    padding-bottom: 8px;
+    margin: 5px 0 12px;
+}
+
+.documento p {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #302016;
+}
+
+.documento .clasificacion {
+    color: #8c2420;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.documento .anotacion {
+    display: block;
+    margin-top: 14px;
+    color: #8c2420;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 11px;
+    transform: rotate(-2deg);
+}
+
+.documento .anotacion::after {
+    content: "VERIFICADO";
+    display: block;
+    width: fit-content;
+    border: 2px solid #8c2420;
+    color: #8c2420;
+    padding: 5px 8px;
+    margin-top: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transform: rotate(7deg);
+    opacity: .65;
+}
+
+.censurado {
+    background: #241710;
+    color: #241710;
+    letter-spacing: 2px;
+    padding: 0 5px;
+}
+
+/* =========================================
+   REGISTRO MILITAR
+========================================= */
+
+.documento.segundo {
+    top: 5%;
+    left: auto;
+    right: 7%;
+    width: 180px;
+    transform: rotate(6deg);
+    z-index: 25;
+}
+
+.documento.segundo small {
+    max-width: 105px;
+    line-height: 1.4;
+}
+
+/* =========================================
+   INFORME 07-K
+========================================= */
+
+.documento.tercero {
+    top: 48%;
+    left: auto;
+    right: 5%;
+    width: 230px;
+    transform: rotate(2deg);
+    z-index: 24;
+}
+
+/* =========================================
+   FOTOGRAFÍA
+========================================= */
+
+.fotografia {
+    position: absolute;
+    top: 29%;
+    left: 49%;
+    width: 180px;
+    z-index: 26;
+    transform: rotate(7deg);
+    isolation: isolate;
+}
+
+.fotografia::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 300px;
+    top: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse, rgba(255,215,165,.30) 0%, rgba(255,190,130,.15) 35%, rgba(255,170,110,.05) 60%, transparent 78%);
+    filter: blur(18px);
+    animation: luz-intermitente 4s infinite;
+}
+
+@keyframes luz-intermitente {
+    0%, 100% { opacity: .8; }
+    35% { opacity: 1; }
+    40% { opacity: .35; }
+    44% { opacity: .85; }
+    75% { opacity: .65; }
+}
+
+.fotografia img {
+    display: block;
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    filter: blur(3px) sepia(80%);
+    opacity: .65;
+    border: 6px solid #e5dcc5;
+}
+
+.fotografia small {
+    display: block;
+    font-size: 8px;
+    color: #e5dcc5;
+    margin-top: 5px;
+}
+
+.marca-objetivo {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #a31313;
+    font-family: Arial, sans-serif;
+    font-size: 100px;
+    font-weight: bold;
+    opacity: .85;
+    text-shadow: 0 0 3px #00000088;
+    pointer-events: none;
+    z-index: 21;
+}
+
+/* =========================================
+   MAPA
+========================================= */
+
+.mapa-documento {
+    position: absolute;
+    top: 66%;
+    left: 4%;
+    width: 280px;
+    padding: 12px;
+    background: #e5dcc5;
+    border: 7px solid #c5b18a;
+    box-shadow: 3px 5px 15px #000000aa, inset 0 0 0 1px #806044;
+    transform: rotate(4deg);
+    z-index: 24;
+}
+
+.mapa-documento img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: none;
+    opacity: 1;
+    mix-blend-mode: normal;
+}
+
+.mapa-documento small {
+    display: block;
+    color: #493020;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 9px;
+    text-align: center;
+}
+
+/* =========================================
+   OBSERVACIONES Y DOCUMENTO RECUPERADO
+========================================= */
+
+.observaciones {
+    margin-top: 12px;
+    padding: 8px;
+    border-top: 1px solid #806044;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    color: #493020;
+}
+
+.observaciones strong {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.observaciones p {
+    font-size: 9px;
+    margin: 4px 0;
+}
+
+.nota-manuscrita {
+    display: block;
+    margin-top: 12px;
+    margin-left: 8px;
+    color: #8c2420;
+    font-family: cursive;
+    font-size: 13px;
+    font-style: italic;
+    transform: rotate(-4deg);
+    opacity: .85;
+}
+
+.fragmento {
+    position: absolute;
+    top: 34%;
+    left: 29%;
+    width: 190px;
+    padding: 12px;
+    background: #c5b18a;
+    border: 1px solid #806044;
+    box-shadow: 3px 5px 12px #00000099;
+    font-family: Georgia, serif;
+    transform: rotate(-3deg);
+    z-index: 24;
+}
+
+.fragmento small {
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #713d2b;
+}
+
+.fragmento p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #302016;
+}
+
+/* =========================================
+   EXPEDIENTE 013
+========================================= */
+
+.expediente-escena {
+    position: absolute;
+    top: 5%;
+    left: 4%;
+    width: 250px;
+    height: 220px;
+    z-index: 30;
+}
+
+.carpeta-013 {
+    position: absolute;
+    top: 8px;
+    left: 12%;
+    z-index: 30;
+    width: 105px;
+    height: 75px;
+    padding: 8px;
+    background: #57402c;
+    color: #e5d4b5;
+    border: 2px solid #302016;
+    border-radius: 4px 4px 2px 2px;
+    transform: rotate(4deg);
+    box-shadow: 3px 5px 8px #0008;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+.carpeta-013 span,
+.carpeta-013 strong,
+.carpeta-013 small {
+    display: block;
+}
+
+.carpeta-013 strong {
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.carpeta-013:hover {
+    filter: brightness(1.2);
+}
+
+.acceso-013 {
+    display: none;
+    position: absolute;
+    z-index: 30;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 190px;
+    padding: 15px;
+    background: #211b17;
+    color: #e5d4b5;
+    border: 1px solid #a38a65;
+    box-shadow: 0 5px 20px #000a;
+    text-align: center;
+    font-family: Georgia, serif;
+}
+
+.acceso-013.visible {
+    display: block;
+}
+
+.acceso-013 p {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.acceso-013 label {
+    font-size: 12px;
+}
+
+.acceso-013 input {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 7px;
+    background: #e5dcc5;
+    border: 1px solid #8a7658;
+    text-align: center;
+}
+
+.acceso-013 button {
+    padding: 7px 10px;
+    background: #57402c;
+    color: #eee0c7;
+    border: 1px solid #a38a65;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 10px;
+}
+
+#error013 {
+    display: block;
+    margin-top: 8px;
+    color: #c77b69;
+}
+
+.expediente-escena .expediente-principal {
+    position: absolute;
+    top: 10%;
+    left: 15%;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    transform: rotate(-5deg) translateY(0);
+    transition: opacity .5s ease, transform 1s ease-in-out;
+}
+
+.expediente-escena .expediente-principal.visible {
+    opacity: 1;
+}
+
+.expediente-escena .expediente-principal.extraido {
+    transform: rotate(-5deg) translateY(-190px);
+}
+
+/* =========================================
+   ORDEN DE RESTRICCIÓN
+   PERMANECE DENTRO DE LA ESCENA 013
+========================================= */
+
+.orden-restriccion {
+    position: absolute;
+    top: 4%;
+    left: 5%;
+    width: 250px;
+    min-height: 190px;
+    padding: 18px;
+    background: #d6c6a5;
+    color: #30251d;
+    transform: rotate(-4deg);
+    z-index: 22;
+    box-shadow: 2px 4px 10px #0008;
+}
+
+.orden-restriccion .borde-interior {
+    position: absolute;
+    inset: 7px;
+    border: 1px solid #756044;
+    pointer-events: none;
+}
+
+.orden-restriccion h2 {
+    font-size: 15px;
+    text-align: center;
+    margin: 14px 0;
+    letter-spacing: 1px;
+}
+
+.orden-restriccion p {
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.sello-denegado {
+    width: fit-content;
+    margin: 10px auto;
+    padding: 5px 9px;
+    border: 2px solid #842c25;
+    color: #842c25;
+    font-size: 12px;
+    font-weight: bold;
+    transform: rotate(-8deg);
+    letter-spacing: 1px;
+}
+
+.firma-restriccion {
+    display: block;
+    margin-top: 15px;
+    font-size: 8px;
+    text-align: right;
+}
+
+/* =========================================
+   INFORME 014-B
+   AHORA ES INDEPENDIENTE DE ESCENA 013
+========================================= */
+
+.informe-014 {
+    position: absolute;
+    top: 47%;
+    left: 58%;
+    right: auto;
+    width: 270px;
+    min-height: 300px;
+    padding: 20px;
+    background: #d8c9a9;
+    color: #30271f;
+    transform: rotate(-2deg);
+    z-index: 23;
+    box-shadow: 3px 5px 12px #0009;
+}
+
+.informe-014 .borde-interior {
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #857457;
+    pointer-events: none;
+}
+
+.informe-014 h2 {
+    text-align: center;
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin: 18px 0;
+}
+
+.informe-014 p {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.informe-014 .observacion-014 {
+    border-top: 1px solid #8b7960;
+    border-bottom: 1px solid #8b7960;
+    padding: 8px 0;
+    font-weight: bold;
+}
+
+.informe-014 .firma-014 {
+    display: block;
+    text-align: right;
+    font-size: 8px;
+    margin-top: 12px;
+}
+
+.informe-014 .nota-014 {
+    margin-top: 18px;
+    font-family: cursive;
+    font-size: 12px;
+    color: #70352d;
+    transform: rotate(-2deg);
+}
+
+/* =========================================
+   HILOS Y CHINCHETAS
+========================================= */
+
+.hilo {
+    position: absolute;
+    height: 3px;
+    background: #781d19;
+    box-shadow: 0 1px 3px #000;
+    transform-origin: left center;
+    z-index: 36;
+    pointer-events: none;
+}
+
+.hilo-1 {
+    left: 616px;
+    top: 420px;
+    width: 154px;
+    transform: rotate(4deg);
+}
+
+.chincheta {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #8c2420;
+    border: 2px solid #351710;
+    border-radius: 50%;
+    box-shadow: 1px 2px 4px #000;
+    z-index: 37;
+    pointer-events: none;
+}
+
+.chincheta-1 { left: 609px; top: 414px; }
+.chincheta-2 { left: 765px; top: 423px; }
+
+/* =========================================
+   CABLEADO Y LUCES
+========================================= */
+
+.cableado-superior {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 45px;
+    pointer-events: none;
+    z-index: 40;
+    overflow: hidden;
+}
+
+.cable {
+    position: absolute;
+    height: 2px;
+    border-radius: 50%;
+    background: #100d0b;
+    opacity: .8;
+    box-shadow: 0 1px 2px #000;
+}
+
+.fino-1 {
+    top: 12px;
+    left: 2%;
+    width: 35%;
+    transform: rotate(1deg);
+}
+
+.fino-2 {
+    top: 22px;
+    right: 3%;
+    width: 25%;
+    transform: rotate(-2deg);
+}
+
+.luz-emergencia {
+    position: absolute;
+    top: 18px;
+    right: 8%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a52b20;
+    box-shadow: 0 0 8px #a52b20;
+    animation: parpadeo-emergencia 4s infinite;
+    pointer-events: none;
+    z-index: 41;
+}
+
+@keyframes parpadeo-emergencia {
+    0%, 75%, 100% {
+        opacity: .8;
+        box-shadow: 0 0 8px #a52b20;
+    }
+    80%, 90% {
+        opacity: .15;
+        box-shadow: none;
+    }
+}
+
+.resplandor-emergencia {
+    position: absolute;
+    top: 0;
+    right: 4%;
+    width: 230px;
+    height: 150px;
+    pointer-events: none;
+    z-index: 39;
+    background: radial-gradient(ellipse at top, #a51d1522 0%, #8c171011 35%, transparent 75%);
+    animation: resplandor 4s infinite;
+}
+
+@keyframes resplandor {
+    0%, 75%, 100% { opacity: .9; }
+    80%, 90% { opacity: .15; }
+}
+
+/* =========================================
+   ESTRUCTURA METÁLICA
+========================================= */
+
+.estructura-metalica {
+    position: absolute;
+    top: 7%;
+    left: 7%;
+    width: 86%;
+    height: 81%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.estructura-metalica > div[class^="placa"] {
+    position: absolute;
+    background:
+        radial-gradient(ellipse at 12% 85%, #71351b99, transparent 20%),
+        radial-gradient(ellipse at 88% 20%, #79402066, transparent 16%),
+        linear-gradient(180deg, #55504a 0%, #292825 18%, #171716 55%, #39332d 85%, #171411 100%);
+    border: 2px solid #100e0c;
+    box-shadow:
+        inset 0 2px 3px #8b79604a,
+        inset 0 -4px 8px #000,
+        inset 5px 0 8px #00000066,
+        0 3px 8px #000;
+}
+
+.placa-superior {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 24px;
+}
+
+.placa-inferior {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 24px;
+}
+
+.placa-lateral {
+    top: 0;
+    height: 100%;
+    width: 24px;
+}
+
+.placa-lateral.izquierda { left: 0; }
+.placa-lateral.derecha { right: 0; }
+
+.tornillo {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #a59a85, #504b43 45%, #171512 80%);
+    border: 1px solid #100e0b;
+    box-shadow: 0 2px 3px #000;
+}
+
+.tornillo::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 1px;
+    background: #171411;
+    top: 5px;
+    left: 2px;
+    transform: rotate(35deg);
+}
+
+.t1 { top: 7px; left: 7px; }
+.t2 { top: 7px; right: 7px; }
+.t3 { bottom: 7px; left: 7px; }
+.t4 { bottom: 7px; right: 7px; }
+
+/* =========================================
+   FOCO SUPERIOR
+========================================= */
+
+.foco-superior {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 600px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.lampara {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65px;
+    height: 20px;
+    border-radius: 5px;
+    background: linear-gradient(to bottom, #625b4d, #171512);
+    border: 2px solid #100e0b;
+    box-shadow: 0 3px 8px #000;
+}
+
+.lampara::after {
+    content: "";
+    position: absolute;
+    width: 42px;
+    height: 9px;
+    left: 10px;
+    bottom: -8px;
+    border-radius: 50%;
+    background: #fff0c4;
+    box-shadow: 0 0 8px #fff0c4, 0 0 20px #ffe2a0, 0 0 35px #ffd58a;
+}
+
+.haz-luz {
+    position: absolute;
+    top: 29px;
+    left: 50%;
+    width: 650px;
+    height: 650px;
+    transform: translateX(-50%);
+    transform-origin: top center;
+    background: radial-gradient(ellipse at 50% 0%, #fff9e8 0%, #fff0cbdd 10%, #ffe3b899 25%, #ffd99b66 45%, #f5c98235 70%, transparent 100%);
+    clip-path: polygon(48% 0%, 52% 0%, 100% 100%, 0% 100%);
+    filter: blur(12px);
+    animation: foco-fallando 4s infinite;
+}
+
+@keyframes foco-fallando {
+    0%, 100% { opacity: .85; }
+    35% { opacity: 1; }
+    40% { opacity: .45; }
+    44% { opacity: .9; }
+    75% { opacity: .7; }
+}
+
+/* =========================================
+   PUERTA BLINDADA
+========================================= */
+
+#puerta-blindada {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    z-index: 10000;
+    background: radial-gradient(ellipse at center, #29251e 0%, #11100e 65%, #050505 100%);
+    overflow: hidden;
+    transition: visibility 0s linear 3.4s;
+}
+
+.hoja {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 2.2s cubic-bezier(.65, 0, .35, 1);
+    background:
+        repeating-linear-gradient(112deg, transparent 0 115px, #08070644 116px, transparent 118px 190px),
+        radial-gradient(ellipse at 20% 80%, #75371d55, transparent 22%),
+        radial-gradient(ellipse at 85% 15%, #75401e55, transparent 18%),
+        linear-gradient(110deg, #555047, #302e29 20%, #171715 55%, #39342c 80%, #171411);
+    border: 5px solid #090807;
+    box-shadow:
+        inset 0 -45px 35px #080604bb,
+        inset 0 0 45px #000,
+        inset 0 0 12px #a99a7c55,
+        0 0 25px #000;
+}
+
+.hoja::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 8%;
+    bottom: 8%;
+    left: 7%;
+    right: 7%;
+    clip-path: polygon(0 5%, 7% 0, 93% 0, 100% 5%, 100% 94%, 94% 100%, 6% 100%, 0 94%);
+    background: linear-gradient(145deg, #777064, #39362f 13%, #171614 45%, #302c25 75%, #62594a);
+    filter: drop-shadow(7px 9px 5px #000);
+}
+
+.hoja::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: 17%;
+    bottom: 17%;
+    width: 17px;
+    background: linear-gradient(90deg, #100f0d, #817765 25%, #39352d 50%, #11100e);
+    border: 2px solid #100e0b;
+    box-shadow: 4px 5px 8px #000, inset 2px 0 3px #aaa18b66;
+}
+
+.puerta-izquierda::after { left: 9%; }
+.puerta-derecha::after { right: 9%; }
+
+.placas-puerta {
+    position: absolute;
+    z-index: 2;
+    inset: 13% 13%;
+    clip-path: polygon(0 4%, 5% 0, 95% 0, 100% 4%, 100% 96%, 95% 100%, 5% 100%, 0 96%);
+    background:
+        radial-gradient(ellipse at 5% 12%, #87421e 0%, transparent 13%),
+        radial-gradient(ellipse at 94% 82%, #71351999 0%, transparent 16%),
+        radial-gradient(ellipse at 15% 92%, #8b492366 0%, transparent 10%),
+        linear-gradient(160deg, #777064, #454139 12%, #24221e 35%, #151513 70%, #514a3e);
+    filter: drop-shadow(5px 7px 4px #000);
+}
+
+.placas-puerta::before {
+    content: "";
+    position: absolute;
+    inset: 9% 8%;
+    clip-path: polygon(0 8%, 8% 0, 92% 0, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0 92%);
+    background: linear-gradient(135deg, #625c50, #302d27 20%, #171614 50%, #403a30 80%, #716654);
+}
+
+.placas-puerta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, transparent 0 12%, #090807 12.5% 13%, transparent 13.5% 86%, #090807 86.5% 87%, transparent 87.5%),
+        linear-gradient(180deg, transparent 0 9%, #00000066 9.5% 10%, transparent 10.5% 89%, #00000066 89.5% 90%, transparent 90.5%);
+}
+
+.detalle-puerta {
+    position: absolute;
+    z-index: 4;
+    inset: 24% 22%;
+    clip-path: polygon(0 10%, 10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%);
+    background:
+        radial-gradient(ellipse at 18% 28%, #050504 0 2px, #81715a55 4px, transparent 13px),
+        radial-gradient(ellipse at 82% 72%, #050504 0 3px, #81715a55 5px, transparent 17px),
+        radial-gradient(ellipse at 45% 90%, #080706 0 2px, #75634c55 5px, transparent 15px),
+        linear-gradient(145deg, #6a6253, #39352d 18%, #1c1b18 48%, #302b23 80%, #6c6251);
+    box-shadow: inset 0 0 20px #000, inset 0 3px 4px #b4a58a66, 0 7px 12px #000;
+}
+
+.detalle-puerta::before {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    background: linear-gradient(145deg, #171614, #292720 45%, #100f0d);
+    box-shadow: inset 0 0 25px #000, 0 0 0 3px #655b4a55;
+}
+
+.detalle-puerta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 8% 10%, #a59a85 0 3px, #24211c 4px, transparent 6px),
+        radial-gradient(circle at 92% 10%, #a59a85 0 3px, #24211c 4px, transparent 6px),
+        radial-gradient(circle at 8% 90%, #a59a85 0 3px, #24211c 4px, transparent 6px),
+        radial-gradient(circle at 92% 90%, #a59a85 0 3px, #24211c 4px, transparent 6px);
+}
+
+.piston {
+    position: absolute;
+    z-index: 5;
+    top: 28%;
+    width: 42px;
+    height: 38%;
+    filter: drop-shadow(6px 8px 5px #000);
+}
+
+.piston-izquierdo { left: 7%; }
+.piston-derecho { right: 7%; }
+
+.cilindro {
+    position: absolute;
+    top: 10%;
+    left: 4px;
+    width: 34px;
+    height: 75%;
+    background: linear-gradient(90deg, #090908, #555047 20%, #827966 40%, #292722 70%, #080807);
+    border: 2px solid #0b0a08;
+    border-radius: 7px;
+    box-shadow: inset 3px 0 5px #aaa18b55, inset -4px 0 6px #000, 4px 5px 8px #000;
+}
+
+.vástago {
+    position: absolute;
+    left: 14px;
+    top: 0;
+    width: 13px;
+    height: 28%;
+    background: linear-gradient(90deg, #171614, #b2a78d, #514b40, #090807);
+    border: 1px solid #080706;
+    box-shadow: 2px 3px 5px #000;
+}
+
+.anclaje {
+    position: absolute;
+    left: -5px;
+    width: 48px;
+    height: 22px;
+    z-index: 2;
+    background: linear-gradient(180deg, #817765, #39352d 40%, #11100e);
+    border: 2px solid #090807;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px #000, inset 0 2px 3px #aaa18b55;
+}
+
+.anclaje-superior { top: -5px; }
+.anclaje-inferior { bottom: -5px; }
+
+.cierre {
+    position: absolute;
+    z-index: 7;
+    top: 43%;
+    width: 65px;
+    height: 110px;
+    filter: drop-shadow(5px 7px 5px #000);
+}
+
+.cierre-izquierdo { right: 2%; }
+.cierre-derecho { left: 2%; }
+
+.cierre-base {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #726959, #292722 35%, #100f0d 75%, #514a3e);
+    border: 3px solid #090807;
+    clip-path: polygon(12% 0, 88% 0, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0 88%, 0 12%);
+    box-shadow: inset 0 0 15px #000;
+}
+
+.barra-cierre {
+    position: absolute;
+    top: 43px;
+    left: -16px;
+    width: 95px;
+    height: 22px;
+    background: linear-gradient(180deg, #9b9079, #39352d 35%, #171614 75%, #655c4d);
+    border: 2px solid #090807;
+    box-shadow: 0 5px 7px #000, inset 0 2px 3px #b5a98e66;
+}
+
+.bloqueo {
+    position: absolute;
+    top: 32px;
+    left: 20px;
+    width: 22px;
+    height: 45px;
+    background: linear-gradient(90deg, #080706, #817765 35%, #39352d 70%, #080706);
+    border: 2px solid #080706;
+    box-shadow: 3px 4px 6px #000;
+}
+
+.union-central {
+    position: absolute;
+    z-index: 8;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    width: 18px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: linear-gradient(90deg, #080706, #655d4d 20%, #aaa08c 45%, #39352d 65%, #080706);
+    box-shadow: 0 0 18px #000, inset 0 0 5px #000, inset 0 35px 12px #80391e66, inset 0 -55px 15px #79391e55;
+    transition: opacity .6s ease;
+}
+
+.advertencia {
+    position: absolute;
+    z-index: 9;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #a52b20;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    text-shadow: 0 0 8px #a52b2055;
+}
+
+/* =========================================
+   APERTURA HORIZONTAL
+========================================= */
+
+#puerta-blindada.puerta-abierta .puerta-izquierda {
+    transform: translateX(-100%);
+}
+
+#puerta-blindada.puerta-abierta .puerta-derecha {
+    transform: translateX(100%);
+}
+
+#puerta-blindada.puerta-abierta .union-central {
+    opacity: 0;
+}
+
+#puerta-blindada.retirada {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* =========================================
+   TERMINALES
+========================================= */
+
+#terminal-memoria {
+    position: fixed;
+    z-index: 10002;
+    top: 50%;
+    left: 3%;
+    transform: translateY(-50%);
+    width: 175px;
+    background: linear-gradient(135deg, #49443a, #171614 45%, #302c25);
+    border: 4px solid #0b0a08;
+    box-shadow: 0 5px 15px #000, inset 0 0 12px #000;
+    display: block !important;
+    transition: opacity .7s ease, visibility .7s ease;
+}
+
+#terminal-seguridad {
+    position: fixed;
+    z-index: 10001;
+    top: 50%;
+    right: 3%;
+    transform: translateY(-50%);
+    width: 155px;
+    background: linear-gradient(135deg, #49443a, #171614 45%, #302c25);
+    border: 4px solid #0b0a08;
+    box-shadow: 0 5px 15px #000, inset 0 0 12px #000;
+    transition: opacity .7s ease, visibility .7s ease;
+}
+
+.terminal-marco,
+.memoria-marco {
+    padding: 8px;
+    background: #171613;
+    border: 2px solid #080706;
+}
+
+.terminal-pantalla,
+.memoria-pantalla {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 5px;
+    background: #07110c;
+    border: 2px solid #343b30;
+    color: #79a77b;
+    font-family: monospace;
+    text-align: center;
+    box-shadow: inset 0 0 12px #000;
+}
+
+.terminal-pantalla span { font-size: 8px; }
+
+.terminal-pantalla strong {
+    color: #c43b2e;
+    font-size: 18px;
+}
+
+.terminal-pantalla small { font-size: 6px; }
+
+.terminal-luces {
+    display: flex;
+    justify-content: space-around;
+    margin: 12px 0;
+}
+
+.terminal-luces span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8d1711;
+    box-shadow: 0 0 6px #8d1711;
+}
+
+.terminal-teclado {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+}
+
+.terminal-teclado button {
+    background: linear-gradient(#48443c, #201e1a);
+    color: #d0c8b7;
+    border: 1px solid #080706;
+    padding: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.memoria-pantalla { padding: 12px 5px; }
+.memoria-pantalla span { font-size: 9px; }
+
+.memoria-pantalla strong {
+    color: #79d88b;
+    font-size: 16px;
+}
+
+.memoria-pantalla small { font-size: 7px; }
+
+.memoria-teclado {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.memoria-teclado button {
+    aspect-ratio: 1;
+    background: linear-gradient(145deg, #245b32, #102819);
+    color: #a4e7a9;
+    border: 1px solid #07130a;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 3px 4px #000, inset 0 1px 2px #ffffff18;
+    cursor: pointer;
+}
+
+.memoria-teclado button:active {
+    background: #65bd70;
+    color: #07110c;
+    transform: translateY(2px);
+}
+
+.memoria-teclado button.encendido {
+    background: #a4ffad;
+    color: #07110c;
+    box-shadow: 0 0 8px #65ff80, 0 0 20px #65ff80, inset 0 0 10px white;
+}
+
+.terminal-superado {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* =========================================
+   BOTÓN VOLVER AL INICIO
+========================================= */
+
+#volver-inicio {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 10003;
+    padding: 11px 20px;
+    background: linear-gradient(145deg, #29231e, #100d0b);
+    color: #d6c3a2;
+    border: 1px solid #806747;
+    border-radius: 4px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    box-shadow: 0 3px 12px #0009;
+    transition: all .3s ease;
+}
+
+#volver-inicio:hover {
+    background: #49382a;
+    border-color: #c0a078;
+    color: #fff0d4;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    #marco {
+        border-width: 10px;
+    }
+
+    .expediente-escena {
+        top: 5%;
+        left: 3%;
+        transform: scale(.85);
+        transform-origin: top left;
+    }
+
+    .mapa-documento {
+        top: 43%;
+        left: 3%;
+        width: 210px;
+    }
+
+    .fragmento {
+        top: 34%;
+        left: 29%;
+        width: 155px;
+    }
+
+    .fotografia {
+        top: 29%;
+        left: 49%;
+        width: 130px;
+    }
+
+    .fotografia img {
+        height: 110px;
+    }
+
+    .informe-014 {
+        top: 55%;
+        left: 47%;
+        width: 210px;
+    }
+
+    .documento.segundo {
+        top: 5%;
+        right: 3%;
+        width: 145px;
+    }
+
+    .documento.tercero {
+        top: 49%;
+        right: 3%;
+        width: 165px;
+    }
+
+    #terminal-seguridad {
+        right: 1%;
+        width: 125px;
+    }
+
+    #terminal-memoria {
+        left: 1%;
+        width: 155px;
+    }
+}
+
+/* =========================================
+   MÓVILES
+========================================= */
+
+@media (max-width: 600px) {
+
+    #pared {
+        height: 1200px;
+        min-height: 1200px;
+        overflow: hidden;
+    }
+
+    #marco {
+        height: 1200px;
+        min-height: 1200px;
+        border-width: 8px;
+    }
+
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .expediente-escena {
+        top: 3%;
+        left: 3%;
+        transform: scale(.65);
+        transform-origin: top left;
+    }
+
+    .orden-restriccion {
+        width: 220px;
+        padding: 12px;
+    }
+
+    .orden-restriccion h2 {
+        font-size: 12px;
+    }
+
+    .orden-restriccion p {
+        font-size: 9px;
+    }
+
+    .mapa-documento {
+        top: 23%;
+        left: 3%;
+        width: 165px;
+    }
+
+    .fragmento {
+        top: 38%;
+        left: 4%;
+        width: 145px;
+        padding: 9px;
+    }
+
+    .fotografia {
+        top: 37%;
+        left: 52%;
+        width: 105px;
+    }
+
+    .fotografia img {
+        height: 95px;
+    }
+
+    .informe-014 {
+        top: 53%;
+        left: 4%;
+        width: 175px;
+        padding: 12px;
+    }
+
+    .informe-014 h2 {
+        font-size: 13px;
+    }
+
+    .informe-014 p {
+        font-size: 9px;
+    }
+
+    .documento.segundo {
+        top: 3%;
+        right: 3%;
+        width: 120px;
+        padding: 10px;
+    }
+
+    .documento.tercero {
+        top: 76%;
+        right: 3%;
+        width: 140px;
+        padding: 10px;
+    }
+
+    .documento h2 {
+        font-size: 14px;
+    }
+
+    .documento p {
+        font-size: 10px;
+    }
+
+    #terminal-seguridad {
+        width: 105px;
+        right: 1%;
+    }
+
+    .terminal-marco {
+        padding: 5px;
+    }
+
+    .terminal-teclado button {
+        padding: 5px;
+    }
+
+    #terminal-memoria {
+        width: 135px;
+        left: 1%;
+    }
+
+    .memoria-marco {
+        padding: 5px;
+    }
+
+    .memoria-teclado {
+        gap: 4px;
+    }
+
+    .memoria-teclado button {
+        font-size: 13px;
+    }
+
+    #volver-inicio {
+        top: 10px;
+        left: 10px;
+        padding: 8px 12px;
+        font-size: 10px;
+    }
+}
+
+.hilo,
+.hilos,
+.chincheta,
+.chinchetas,
+#hilos,
+#chinchetas,
+svg.hilos {
+    display: none !important;
+}
+/* =========================================
+   MARCO EXTERIOR DEL PRÓLOGO
+   MISMO FORMATO QUE EL MINIJUEGO
+========================================= */
+
+html {
+    min-height: 100%;
+    background: #080d0a;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: #080d0a;
+    overflow: auto;
+}
+
+#contenedor-prologo {
+    position: relative;
+    width: min(810px, calc(100vw - 24px), calc((100vh - 24px) * 1.6875));
+    aspect-ratio: 810 / 480;
+    flex: none;
+    overflow: hidden;
+    background: #100d0b;
+    border: 5px solid #293d30;
+    box-shadow:
+        0 0 0 3px #101c15,
+        0 0 25px #000,
+        inset 0 0 20px #000;
+}
+
+#pared {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#marco {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+/* La puerta queda limitada al marco */
+
+#puerta-blindada {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Los terminales también quedan dentro */
+
+#terminal-memoria {
+    position: absolute;
+    top: 50%;
+    left: 3%;
+}
+
+#terminal-seguridad {
+    position: absolute;
+    top: 50%;
+    right: 3%;
+}
+
+/* Botón de regreso */
+
+#volver-inicio {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+}
+
+/* Ajustes para pantallas pequeñas */
+
+@media (max-width: 600px) {
+    body {
+        padding: 8px;
+    }
+
+    #contenedor-prologo {
+        width: calc(100vw - 16px);
+        max-height: calc(100vh - 16px);
+        border-width: 3px;
+    }
+
+    #pared,
+    #marco {
+        height: 100%;
+        min-height: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+<main id="contenedor-prologo"></main>
+<a href="index.html" id="volver-inicio">
+    ← VOLVER AL INICIO
+</a>
+
+<div id="pared">
+
+<!-- TERMINAL DE MEMORIA -->
+<div id="terminal-memoria">
+    <div class="memoria-marco">
+        <div class="memoria-pantalla">
+            <span>PRUEBA DE MEMORIA</span>
+            <strong>EN ESPERA</strong>
+            <small>ESPERANDO INSTRUCCIONES</small>
+        </div>
+
+        <div class="memoria-teclado">
+            <button type="button">1</button>
+            <button type="button">2</button>
+            <button type="button">3</button>
+            <button type="button">4</button>
+            <button type="button">5</button>
+            <button type="button">6</button>
+            <button type="button">7</button>
+            <button type="button">8</button>
+            <button type="button">9</button>
+        </div>
+    </div>
+</div>
+
+<!-- PUERTA BLINDADA -->
+<div id="puerta-blindada">
+
+    <div class="hoja puerta-izquierda">
+        <div class="placas-puerta"></div>
+        <div class="detalle-puerta"></div>
+
+        <div class="piston piston-izquierdo">
+            <div class="anclaje anclaje-superior"></div>
+            <div class="cilindro"></div>
+            <div class="vástago"></div>
+            <div class="anclaje anclaje-inferior"></div>
+        </div>
+
+        <div class="cierre cierre-izquierdo">
+            <div class="cierre-base"></div>
+            <div class="barra-cierre"></div>
+            <div class="bloqueo"></div>
+        </div>
+
+        <span class="advertencia">ACCESO RESTRINGIDO</span>
+    </div>
+
+    <div class="hoja puerta-derecha">
+        <div class="placas-puerta"></div>
+        <div class="detalle-puerta"></div>
+
+        <div class="piston piston-derecho">
+            <div class="anclaje anclaje-superior"></div>
+            <div class="cilindro"></div>
+            <div class="vástago"></div>
+            <div class="anclaje anclaje-inferior"></div>
+        </div>
+
+        <div class="cierre cierre-derecho">
+            <div class="cierre-base"></div>
+            <div class="barra-cierre"></div>
+            <div class="bloqueo"></div>
+        </div>
+
+        <span class="advertencia">INSTALACIÓN MILITAR</span>
+    </div>
+
+    <div class="union-central"></div>
+</div>
+
+<!-- TERMINAL DE SEGURIDAD -->
+<div id="terminal-seguridad">
+    <div class="terminal-marco">
+
+        <div class="terminal-pantalla">
+            <span>SISTEMA DE SEGURIDAD</span>
+            <strong id="estado-seguridad">BLOQUEADO</strong>
+            <small id="mensaje-seguridad">ESPERANDO INSTRUCCIONES</small>
+        </div>
+
+        <div class="terminal-entrada">
+            <span id="entrada-seguridad">_ _ _ _ _ _</span>
+        </div>
+
+        <div class="terminal-luces">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="terminal-teclado">
+            <button type="button">1</button>
+            <button type="button">2</button>
+            <button type="button">3</button>
+            <button type="button">4</button>
+            <button type="button">5</button>
+            <button type="button">6</button>
+            <button type="button">7</button>
+            <button type="button">8</button>
+            <button type="button">9</button>
+            <button type="button">C</button>
+            <button type="button">0</button>
+            <button type="button">↵</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ESTRUCTURA METÁLICA -->
+<div class="estructura-metalica">
+    <div class="foco-superior">
+        <div class="lampara"></div>
+        <div class="haz-luz"></div>
+    </div>
+
+    <div class="placa-superior"></div>
+    <div class="placa-inferior"></div>
+    <div class="placa-lateral izquierda"></div>
+    <div class="placa-lateral derecha"></div>
+
+    <div class="tornillo t1"></div>
+    <div class="tornillo t2"></div>
+    <div class="tornillo t3"></div>
+    <div class="tornillo t4"></div>
+</div>
+
+<!-- MARCO Y DOCUMENTACIÓN -->
+<div id="marco">
+
+    <div class="cableado-superior">
+        <div class="cable fino-1"></div>
+        <div class="cable fino-2"></div>
+    </div>
+
+    <div class="luz-emergencia"></div>
+    <div class="resplandor-emergencia"></div>
+
+    <!-- =====================================
+         CARPETA 013 Y ORDEN DE RESTRICCIÓN
+    ====================================== -->
+
+    <div class="expediente-escena" id="escena013">
+
+        <div class="documento orden-restriccion">
+            <div class="borde-interior"></div>
+            <small>DIVISIÓN DE INVESTIGACIÓN · KIRU</small>
+            <h2>ORDEN DE RESTRICCIÓN</h2>
+            <div class="sello-denegado">ACCESO DENEGADO</div>
+            <p>
+                Por orden del Alto Mando, queda prohibida la consulta del expediente 013-A.<br><br>
+                Todo documento relacionado con el incidente de Kiru deberá permanecer bajo custodia.
+            </p>
+            <small class="firma-restriccion">ARCHIVO CENTRAL · REGISTRO 013</small>
+        </div>
+
+        <div class="documento expediente-principal" id="expediente013">
+            <div class="borde-interior"></div>
+            <small>ARCHIVO CONFIDENCIAL · DIVISIÓN DE INVESTIGACIÓN</small>
+            <h2>Expediente 013-A</h2>
+            <p>
+                Barranco de Kiru, 400 años después del meteorito?<br>
+                Anomalía temporal<br>
+                <span class="clasificacion">Nacimiento de un Santo</span><br>
+                Nivel de amenaza: Nulo<br>
+                Pareja del señor Fool
+            </p>
+        </div>
+
+        <button class="carpeta-013" type="button" onclick="mostrarAcceso013()">
+            <span>ARCHIVO</span>
+            <strong>013</strong>
+            <small>RESERVADO</small>
+        </button>
+
+        <div class="acceso-013" id="acceso013">
+            <p>DOCUMENTO RESTRINGIDO</p>
+
+            <form onsubmit="desbloquear013(event)">
+                <label for="clave013">Introduzca la clave:</label>
+                <input type="password" id="clave013" autocomplete="off" placeholder="••••••••">
+                <button type="submit">ABRIR ARCHIVO</button>
+                <span id="error013"></span>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         MAPA
+    ====================================== -->
+
+    <div class="mapa-documento">
+        <img class="mapa" src="../Fotos de el prologo/Mapa.png" alt="Mapa cartográfico de la región investigada">
+        <small>CARTOGRAFÍA TERRITORIAL · ARCHIVO 013</small>
+    </div>
+
+    <!-- =====================================
+         REGISTRO MILITAR
+    ====================================== -->
+
+    <div class="documento segundo">
+        <div class="borde-interior"></div>
+        <small>MANDO MILITAR · ORDEN INTERNA</small>
+        <h2>Registro Militar XX!</h2>
+        <p>
+            Encontrada en Kiru.<br>
+            Aldea radioactiva.<br>
+            <span class="clasificacion">Atacaremos a las 7:11 PM.</span><br>
+            Intención: acabar con toda la población.<br><br>
+            Identidad del informante:
+            <span class="censurado">████████</span>
+        </p>
+    </div>
+
+    <!-- =====================================
+         DOCUMENTO RECUPERADO
+    ====================================== -->
+
+    <div class="fragmento">
+        <small>DOCUMENTO RECUPERADO</small>
+        <p>
+            La orden no procede del consejo...<br>
+            <span class="censurado">████████████</span><br>
+            Alguien está ocultando su identidad.
+        </p>
+    </div>
+
+    <!-- =====================================
+         FOTOGRAFÍA
+    ====================================== -->
+
+    <div class="fotografia">
+        <span class="marca-objetivo">X</span>
+        <img src="../Fotos de el prologo/aly.jpeg" alt="Un recuerdo nuestro">
+        <small>PRUEBA FOTOGRÁFICA · ARCHIVO 013</small>
+    </div>
+
+    <!-- =====================================
+         INFORME 014-B
+         FUERA DE ESCENA 013
+    ====================================== -->
+
+    <div class="informe-014">
+        <div class="borde-interior"></div>
+        <small>DIVISIÓN DE INVESTIGACIÓN · SECCIÓN DE FENÓMENOS</small>
+        <h2>INFORME 014-B</h2>
+
+        <p>
+            Se ha detectado una discrepancia entre los registros históricos del Barranco de Kiru y los testimonios de los supervivientes.<br><br>
+            Los documentos anteriores al incidente describen una geografía incompatible con la actual.<br><br>
+            No se ha autorizado una segunda expedición.
+        </p>
+
+        <p class="observacion-014">
+            OBSERVACIÓN: Existe constancia de actividad en una zona que oficialmente no existe.
+        </p>
+
+        <small class="firma-014">CLASIFICACIÓN III · ARCHIVO CENTRAL</small>
+
+        <div class="nota-014">
+            «No es la primera vez que ocurre. Alguien está modificando los registros».
+        </div>
+    </div>
+
+    <!-- =====================================
+         INFORME 07-K
+    ====================================== -->
+
+    <div class="documento tercero">
+        <div class="borde-interior"></div>
+        <small>DIVISIÓN DE INVESTIGACIÓN · INFORME TÉCNICO</small>
+        <h2>Informe 07-K</h2>
+
+        <p>
+            Zona de estudio: Barranco de Kiru.<br>
+            Origen: Impacto del meteorito.<br>
+            Estado: Alteración persistente.<br>
+            <span class="clasificacion">Fenómeno sin clasificar</span>
+        </p>
+
+        <div class="observaciones">
+            <span class="nota-manuscrita">Revisar los registros anteriores...</span>
+            <strong>REGISTRO DE OBSERVACIONES</strong>
+            <p>Vegetación: Alterada</p>
+            <p>Suelo: Contaminación persistente</p>
+            <p>Origen: Desconocido</p>
+        </div>
+
+        <span class="anotacion">La radiación no explica todos los resultados.</span>
+    </div>
+
+</div>
+</div>
+
+<!-- AUDIOS -->
+<audio id="sonido-foco" loop>
+    <source src="../Audios/foco_estropeado.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="sonido-victoria">
+    <source src="../Audios/Acceso.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* =====================================
+   ACCESO AL EXPEDIENTE 013
+===================================== */
+
+function mostrarAcceso013() {
+    const acceso = document.getElementById("acceso013");
+
+    acceso.classList.toggle("visible");
+
+    if (acceso.classList.contains("visible")) {
+        document.getElementById("clave013").focus();
+    }
+}
+
+function desbloquear013(event) {
+    event.preventDefault();
+
+    const clave = document.getElementById("clave013").value;
+    const expediente = document.getElementById("expediente013");
+    const acceso = document.getElementById("acceso013");
+    const error = document.getElementById("error013");
+
+    if (clave === "KIRU013") {
+        error.textContent = "";
+        acceso.classList.remove("visible");
+        expediente.classList.add("visible");
+
+        requestAnimationFrame(() => {
+            expediente.classList.add("extraido");
+        });
+
+    } else {
+        error.textContent = "CLAVE INCORRECTA";
+
+        setTimeout(() => {
+            acceso.classList.remove("visible");
+            document.getElementById("clave013").value = "";
+            error.textContent = "";
+        }, 900);
+    }
+}
+
+/* =====================================
+   SONIDO AMBIENTAL
+===================================== */
+
+const radio = document.getElementById("sonido-foco");
+const volumenRadio = .12;
+
+radio.volume = volumenRadio;
+
+let radioActivada = false;
+
+function activarRadio() {
+    if (radioActivada) return;
+
+    radioActivada = true;
+
+    radio.play().catch(error => {
+        console.log("Error al reproducir la radio:", error);
+        radioActivada = false;
+    });
+
+    document.removeEventListener("click", activarRadio);
+}
+
+radio.addEventListener("timeupdate", () => {
+    if (!Number.isFinite(radio.duration)) return;
+
+    const restante = radio.duration - radio.currentTime;
+
+    if (restante <= 1.5 && restante > 0) {
+        radio.volume = volumenRadio * (restante / 1.5);
+    }
+});
+
+radio.addEventListener("seeked", () => {
+    if (radio.currentTime < .5) {
+        radio.volume = volumenRadio;
+    }
+});
+
+document.addEventListener("click", activarRadio);
+
+/* =====================================
+   SONIDO DE VICTORIA
+===================================== */
+
+const sonidoVictoria = document.getElementById("sonido-victoria");
+
+function reproducirVictoria() {
+    sonidoVictoria.currentTime = 0;
+
+    sonidoVictoria.play().catch(error => {
+        console.log("No se pudo reproducir el audio:", error);
+    });
+}
+
+/* =====================================
+   SISTEMA DE MEMORIA
+===================================== */
+
+const pantallaMemoria = document.querySelector(".memoria-pantalla strong");
+const estadoMemoria = document.querySelector(".memoria-pantalla small");
+const botonesMemoria = document.querySelectorAll(".memoria-teclado button");
+
+let secuenciaMemoria = [];
+let respuestaMemoria = [];
+let rondaMemoria = 0;
+let juegoIniciado = false;
+let reproduciendoSecuencia = false;
+let memoriaSuperada = false;
+
+const totalRondas = 4;
+const lucesIniciales = 4;
+
+function iniciarMemoria() {
+    if (juegoIniciado || memoriaSuperada) return;
+
+    juegoIniciado = true;
+    rondaMemoria = 0;
+
+    comenzarRondaMemoria();
+}
+
+function comenzarRondaMemoria() {
+    rondaMemoria++;
+    respuestaMemoria = [];
+
+    if (rondaMemoria === 1) {
+        secuenciaMemoria = [];
+
+        for (let i = 0; i < lucesIniciales; i++) {
+            secuenciaMemoria.push(Math.floor(Math.random() * 9) + 1);
+        }
+
+    } else {
+        secuenciaMemoria.push(Math.floor(Math.random() * 9) + 1);
+    }
+
+    pantallaMemoria.textContent = "RONDA " + rondaMemoria;
+    estadoMemoria.textContent = "OBSERVA LAS LUCES";
+
+    reproduciendoSecuencia = true;
+
+    setTimeout(reproducirSecuenciaMemoria, 1000);
+}
+
+function reproducirSecuenciaMemoria() {
+    let indice = 0;
+
+    function siguienteLuz() {
+        if (indice >= secuenciaMemoria.length) {
+            reproduciendoSecuencia = false;
+            pantallaMemoria.textContent = "TU TURNO";
+            estadoMemoria.textContent = "REPITE LA SECUENCIA";
+            return;
+        }
+
+        const numero = secuenciaMemoria[indice];
+        const boton = botonesMemoria[numero - 1];
+
+        boton.classList.add("encendido");
+
+        setTimeout(() => {
+            boton.classList.remove("encendido");
+            indice++;
+
+            setTimeout(siguienteLuz, 300);
+        }, 650);
+    }
+
+    siguienteLuz();
+}
+
+function comprobarMemoria(numero) {
+    if (memoriaSuperada || reproduciendoSecuencia) return;
+
+    if (!juegoIniciado) {
+        iniciarMemoria();
+        return;
+    }
+
+    respuestaMemoria.push(numero);
+
+    const posicion = respuestaMemoria.length - 1;
+
+    if (respuestaMemoria[posicion] !== secuenciaMemoria[posicion]) {
+        pantallaMemoria.textContent = "ERROR";
+        estadoMemoria.textContent = "REINICIANDO EL SISTEMA";
+
+        juegoIniciado = false;
+
+        setTimeout(() => {
+            secuenciaMemoria = [];
+            respuestaMemoria = [];
+            rondaMemoria = 0;
+
+            pantallaMemoria.textContent = "EN ESPERA";
+            estadoMemoria.textContent = "ESPERANDO INSTRUCCIONES";
+        }, 1500);
+
+        return;
+    }
+
+    if (respuestaMemoria.length === secuenciaMemoria.length) {
+        if (rondaMemoria === totalRondas) {
+            completarMemoria();
+
+        } else {
+            pantallaMemoria.textContent = "CORRECTO";
+            estadoMemoria.textContent = "SIGUIENTE RONDA";
+
+            setTimeout(comenzarRondaMemoria, 1000);
+        }
+    }
+}
+
+botonesMemoria.forEach((boton, indice) => {
+    boton.addEventListener("click", () => {
+        comprobarMemoria(indice + 1);
+    });
+});
+
+function completarMemoria() {
+    juegoIniciado = false;
+    memoriaSuperada = true;
+
+    reproducirVictoria();
+
+    const codigo = String(Math.floor(100000 + Math.random() * 900000));
+
+    window.claveMemoriaGenerada = codigo;
+
+    pantallaMemoria.textContent = codigo;
+    estadoMemoria.textContent = "CÓDIGO GENERADO";
+}
+
+/* =====================================
+   TERMINAL DE SEGURIDAD
+===================================== */
+
+const botonesSeguridad = document.querySelectorAll(
+    "#terminal-seguridad .terminal-teclado button"
+);
+
+let codigoIntroducido = "";
+let seguridadDesbloqueada = false;
+
+botonesSeguridad.forEach(boton => {
+    boton.addEventListener("click", () => {
+        if (seguridadDesbloqueada) return;
+
+        const tecla = boton.textContent.trim();
+
+        if (tecla === "C") {
+            codigoIntroducido = "";
+
+        } else if (tecla === "↵") {
+            comprobarCodigoSeguridad();
+            return;
+
+        } else {
+            if (codigoIntroducido.length < 6) {
+                codigoIntroducido += tecla;
+            }
+        }
+
+        document.getElementById("entrada-seguridad").textContent =
+            codigoIntroducido.padEnd(6, "_").split("").join(" ");
+    });
+});
+
+function comprobarCodigoSeguridad() {
+    const estado = document.getElementById("estado-seguridad");
+    const mensaje = document.getElementById("mensaje-seguridad");
+
+    /* No permite intentar abrir la puerta antes de superar memoria */
+    if (!window.claveMemoriaGenerada) {
+        estado.textContent = "BLOQUEADO";
+        mensaje.textContent = "MEMORIA PENDIENTE";
+
+        codigoIntroducido = "";
+
+        document.getElementById("entrada-seguridad").textContent =
+            "_ _ _ _ _ _";
+
+        return;
+    }
+
+    if (codigoIntroducido === window.claveMemoriaGenerada) {
+        seguridadDesbloqueada = true;
+
+        estado.textContent = "ACCESO ACEPTADO";
+        mensaje.textContent = "AUTORIZACION ACEPTADA";
+
+        /* Da tiempo a leer la autorización antes de abrir */
+        setTimeout(() => {
+            document.getElementById("puerta-blindada")
+                .classList.add("puerta-abierta");
+        }, 700);
+
+        /* La puerta termina de abrirse y se retira */
+        setTimeout(() => {
+            document.getElementById("puerta-blindada")
+                .classList.add("retirada");
+
+            document.getElementById("terminal-memoria")
+                .classList.add("terminal-superado");
+
+            document.getElementById("terminal-seguridad")
+                .classList.add("terminal-superado");
+
+        }, 3400);
+
+    } else {
+        estado.textContent = "ACCESO DENEGADO";
+        mensaje.textContent = "AUTORIZACION INVALIDA";
+
+        codigoIntroducido = "";
+
+        setTimeout(() => {
+            estado.textContent = "BLOQUEADO";
+            mensaje.textContent = "ESPERANDO AUTORIZACION";
+
+            document.getElementById("entrada-seguridad").textContent =
+                "_ _ _ _ _ _";
+
+        }, 1500);
+    }
+}
+
+</script>
+</main>
+</body>
+</html>

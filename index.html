@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro mundo</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #f8edda;
+    background:
+        radial-gradient(ellipse at 50% 30%, #254332 0%, transparent 65%),
+        linear-gradient(160deg, #071b17, #102b24 55%, #190f13);
+    overflow-x: hidden;
+}
+
+/* NIEVE */
+
+.nieve {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.copo {
+    position: absolute;
+    top: -15px;
+    color: #fff8e9;
+    opacity: 0.8;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* LUCES */
+
+.luces {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.luces span {
+    width: 9px;
+    height: 15px;
+    border-radius: 50%;
+    background: #e8c66c;
+    box-shadow: 0 0 12px #e8c66c;
+    animation: parpadeo 2s infinite alternate;
+}
+
+.luces span:nth-child(2n) {
+    background: #b94a48;
+    box-shadow: 0 0 12px #b94a48;
+    animation-delay: .6s;
+}
+
+.luces span:nth-child(3n) {
+    background: #7cbd91;
+    box-shadow: 0 0 12px #7cbd91;
+    animation-delay: 1s;
+}
+
+@keyframes parpadeo {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+/* CONTENEDOR */
+
+.contenedor {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 20px 45px;
+    text-align: center;
+    position: relative;
+}
+
+/* ESTRELLAS */
+
+.estrella {
+    color: #e6c77a;
+    font-size: 23px;
+    letter-spacing: 12px;
+    margin-bottom: 20px;
+}
+
+/* TITULO */
+
+.etiqueta {
+    color: #d7bd85;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 76px);
+    font-weight: normal;
+    margin: 0;
+    color: #f5e5c4;
+    text-shadow: 0 0 25px #c5a35b55;
+}
+
+.subtitulo {
+    font-size: 17px;
+    color: #c9c4ae;
+    font-style: italic;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+.separador {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c9a75e, transparent);
+    margin: 32px auto;
+}
+
+/* MENU */
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 850px;
+    margin: 20px auto 0;
+}
+
+nav a {
+    color: #eadfc7;
+    text-decoration: none;
+    border: 1px solid #b69a63;
+    padding: 12px 19px;
+    border-radius: 3px;
+    font-size: 14px;
+    transition: .3s;
+    background: #ffffff08;
+}
+
+nav a:hover {
+    color: #fff3d4;
+    background: #a17d3c44;
+    border-color: #f0d18a;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #0005;
+}
+
+/* BOTON PRINCIPAL */
+
+.entrar {
+    display: inline-block;
+    margin-top: 38px;
+    padding: 16px 42px;
+    background: linear-gradient(135deg, #a63d3d, #742525);
+    color: #fff0d6;
+    text-decoration: none;
+    border: 1px solid #d5a45f;
+    letter-spacing: 2px;
+    font-size: 15px;
+    transition: .3s;
+    box-shadow: 0 8px 25px #0005;
+}
+
+.entrar:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #c25050, #8b2929);
+}
+
+/* PIE */
+
+footer {
+    margin-top: 55px;
+    color: #a9a18b;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* MOVIL */
+
+@media (max-width: 600px) {
+    .contenedor {
+        padding: 100px 18px 35px;
+    }
+
+    nav {
+        gap: 9px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 11px 13px;
+    }
+
+    .subtitulo {
+        font-size: 15px;
+    }
+
+    footer {
+        font-size: 10px;
+        line-height: 1.8;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="nieve" id="nieve"></div>
+
+<div class="luces">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+</div>
+
+<div class="contenedor">
+
+    <div class="estrella">✧ ✦ ✧</div>
+
+    <div class="etiqueta">
+        Una Navidad diferente
+    </div>
+
+    <h1>Nuestro mundo</h1>
+
+    <p class="subtitulo">
+        Algunos lugares no se encuentran en los mapas.<br>
+        Se descubren con el corazón.
+    </p>
+
+    <div class="separador"></div>
+
+    <header>
+        <nav>
+            <a href="index.html">Comienzo</a>
+            <a href="Nuestro mundo.html">Minijuego</a>
+            <a href="Prologo.html">Historia</a>
+            <a href="El Jardin.html">El universo</a>
+            <a href="https://abeto.app/a/tfsv6p">Tu arbolito</a>
+        </nav>
+    </header>
+
+    <main>
+        <a class="entrar" href="Nuestro mundo.html">
+            ENTRAR EN NUESTRO MUNDO ✧
+        </a>
+    </main>
+
+    <footer>
+        HECHO CON AMOR · NAVIDAD 2026
+    </footer>
+
+</div>
+
+<script>
+/* GENERAR NIEVE */
+
+const nieve = document.getElementById("nieve");
+
+for (let i = 0; i < 45; i++) {
+    const copo = document.createElement("span");
+
+    copo.className = "copo";
+    copo.textContent = Math.random() > 0.5 ? "❄" : "·";
+
+    copo.style.left = Math.random() * 100 + "%";
+    copo.style.fontSize = (Math.random() * 10 + 7) + "px";
+    copo.style.animationDuration = (Math.random() * 8 + 6) + "s";
+    copo.style.animationDelay = (Math.random() * 10) + "s";
+
+    nieve.appendChild(copo);
+}
+</script>
+
+</body>
+</html>
