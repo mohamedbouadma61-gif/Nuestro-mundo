@@ -102,6 +102,38 @@
             display: block;
         }
 
+        /* PANTALLA INICIAL */
+
+        .pantalla-inicio {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 20px;
+            background: radial-gradient(circle, rgba(38, 56, 44, .94), rgba(8, 13, 10, .97) 75%);
+            color: #F5EBDD;
+        }
+
+        .pantalla-inicio h2 {
+            margin: 0;
+            color: #e8c98c;
+            font-family: Georgia, serif;
+            font-size: clamp(24px, 5vw, 40px);
+            letter-spacing: 2px;
+        }
+
+        .pantalla-inicio p {
+            margin: 0;
+            max-width: 420px;
+            line-height: 1.5;
+            color: #d7cbb4;
+            font-size: clamp(12px, 2vw, 16px);
+        }
+
         /* OSCURECIMIENTO */
 
         .juego::after {
@@ -627,18 +659,27 @@
 
         <div class="juego" id="zonaJuego">
 
-<img class="escenario" src="./15.png" alt="Escenario 15">
-<img class="escenario" src="./16.png" alt="Escenario 16">
-<img class="escenario" src="./17.png" alt="Escenario 17">
+            <div class="mundo" id="mundo">
+                <img class="escenario" src="./15.png" alt="Escenario 15">
+                <img class="escenario" src="./16.png" alt="Escenario 16">
+                <img class="escenario" src="./17.png" alt="Escenario 17">
+            </div>
+
+            <!-- PANTALLA INICIAL -->
+
+            <div class="pantalla-inicio" id="pantallaInicio">
+                <h2>¿Preparada?</h2>
+                <p>Ayuda a Alyson a llegar hasta el final. ¡Pulsa jugar para comenzar la aventura!</p>
+                <button id="comenzar" type="button">✦ JUGAR ✦</button>
+            </div>
 
             <div class="hud">
                 <span>⏳ TIEMPO</span>
                 <strong id="tiempo">0</strong>
                 <span>s</span>
             </div>
-               <img class="personaje" src="./aly.jpeg" alt="Alyson"
-                alt="Alyson"
-            >
+
+            <img class="personaje" src="./aly.jpeg" alt="Alyson">
 
             <div class="obstaculo" aria-label="Zombi">
                 <span>🧟‍♂️</span>
@@ -667,11 +708,12 @@
             </div>
 
         </div>
-        <!-- AQUÍ TERMINA EL JUEGO. LOS CONTROLES VAN FUERA. -->
+
+        <!-- CONTROLES -->
 
         <div class="controles">
-            <button id="saltar" type="button">✦ SALTAR</button>
-            <button id="reiniciar" type="button">↻ Volver a jugar</button>
+            <button id="saltar" type="button" disabled>✦ SALTAR</button>
+            <button id="reiniciar" type="button" disabled>↻ Volver a jugar</button>
         </div>
 
     </div>
@@ -690,20 +732,23 @@
         <p>
             Siempre te digo que eres lo mejor que me ha pasado en el mundo y no tengo ni idea de como hayas llegado a esta
             p&atilde;gina web todavia pero estoy muy feliz de poder aprender a hacer cosas que luego te puedo ense&ntilde;ar,
-este año solo has hecho que me
-            obsesione mas y mas contigo 
+            este año solo has hecho que me
+            obsesione mas y mas contigo
             , estoy muy feliz de que me gustes tanto, eres una chica muy especial, eres muy buena con las personas, te esfuerzas para que tu alrededor se sienta bien y no te gusta ver a la gente triste,
-            creo que mereces mucho por ser una personita tan increible, y como eres increible yo tengo que dar la talla y tambien ser increible.<br>Quiero poder sonreir a tu lado.
-                        Hoy es un dia muy especial ya llevamos mas de un a&ntilde;o y desde que empezamos a conocernos a fondo, me parece curioso como puede ser que <br>estuvieramos tan cerca, vernos todos los dias y  comenzar a conocer a la mejor chica del mundo justo cuando nos separabamos, no se si sea destino o casualidad pero si se que estoy agradecido de haberte conocido, de tener el privilegio de hacerte reir y de verte sonreír cada que nos vemos.
-                        <br>Se que aun me queda mucho camino para sorprenderte, pero te pido tiempo y paciencia, ahora no se que estés haciendo te felicito por haber ganado(te prometo que no pude ganar) espero no te haya estresado mucho, te adoro con toda mi vida y si es que te molesto mucho es por que es mi manera de demostarte cariño.<br>
-                        Espero que no estés enfada conmigo por cualquier tonteria que haya hecho, si te soy sincero, no me gusta que estes enfadada conmigo asi que le pido paciencia.<br>
-                        <center><b>TEAMO</b></center>
-                        
+            creo que mereces mucho por ser una personita tan increible, y como eres increible yo tengo que dar la talla y tambien ser increible.<br>
+            Quiero poder sonreir a tu lado.
+            Hoy es un dia muy especial ya llevamos mas de un a&ntilde;o y desde que empezamos a conocernos a fondo, me parece curioso como puede ser que
+            <br>estuvieramos tan cerca, vernos todos los dias y comenzar a conocer a la mejor chica del mundo justo cuando nos separabamos, no se si sea destino o casualidad pero si se que estoy agradecido de haberte conocido, de tener el privilegio de hacerte reir y de verte sonreír cada que nos vemos.
+            <br>Se que aun me queda mucho camino para sorprenderte, pero te pido tiempo y paciencia, ahora no se que estés haciendo te felicito por haber ganado(te prometo que no pude ganar) espero no te haya estresado mucho, te adoro con toda mi vida y si es que te molesto mucho es por que es mi manera de demostarte cariño.<br>
+            Espero que no estés enfada conmigo por cualquier tonteria que haya hecho, si te soy sincero, no me gusta que estes enfadada conmigo asi que le pido paciencia.<br>
+            <center><b>TEAMO</b></center>
         </p>
-<button id="volverInicio" type="button"
-    onclick="window.location.href='./index.html'">
-    ← VOLVER AL INICIO
-</button>
+
+        <button id="volverInicio" type="button"
+            onclick="window.location.href='./index.html'">
+            ← VOLVER AL INICIO
+        </button>
+
     </div>
 
     <footer class="pie">
@@ -711,11 +756,14 @@ este año solo has hecho que me
     </footer>
 
     <script>
+
         /* ELEMENTOS */
 
         const Alyson = document.querySelector(".personaje");
         const boton = document.getElementById("saltar");
         const reiniciar = document.getElementById("reiniciar");
+        const comenzar = document.getElementById("comenzar");
+        const pantallaInicio = document.getElementById("pantallaInicio");
         const obstaculo = document.querySelector(".obstaculo");
         const resultado = document.getElementById("resultado");
         const carta = document.getElementById("carta");
@@ -920,13 +968,17 @@ este año solo has hecho que me
 
             } else {
                 resultado.textContent = "Animo tiernita";
-                boton.disabled = false;
+                boton.disabled = true;
+                reiniciar.disabled = false;
             }
         }
 
         /* INICIAR / REINICIAR PARTIDA */
 
         async function iniciarPartida() {
+
+            if (partidaActiva) return;
+
             partidaActiva = false;
 
             if (movimiento !== null) {
@@ -956,7 +1008,9 @@ este año solo has hecho que me
             obstaculo.style.left =
                 (zonaJuego.clientWidth - obstaculo.offsetWidth) + "px";
 
-            boton.disabled = false;
+            boton.disabled = true;
+            reiniciar.disabled = true;
+            comenzar.disabled = true;
 
             try {
                 if (!recursosCargados) {
@@ -974,8 +1028,16 @@ este año solo has hecho que me
                     "No se pudieron cargar las imágenes 15, 16 y 17. Comprueba la carpeta y los nombres.";
 
                 boton.disabled = true;
+                reiniciar.disabled = true;
+                comenzar.disabled = false;
                 return;
             }
+
+            pantallaInicio.style.display = "none";
+
+            comenzar.disabled = false;
+            boton.disabled = false;
+            reiniciar.disabled = false;
 
             resultado.textContent = "";
 
@@ -985,11 +1047,11 @@ este año solo has hecho que me
             iniciarRecorrido();
         }
 
+        comenzar.addEventListener("click", iniciarPartida);
         reiniciar.addEventListener("click", iniciarPartida);
 
-        /* COMENZAR AUTOMÁTICAMENTE */
+        /* EL JUEGO ESPERA A QUE SE PULSE JUGAR */
 
-        iniciarPartida();
     </script>
 
 </body>
